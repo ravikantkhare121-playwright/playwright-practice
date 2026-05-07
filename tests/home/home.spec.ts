@@ -6,7 +6,7 @@ test('verify Home Page', async ({ page }) => {
     const home = new HomePage(page);
 
     await home.openWebsite();
-    
+
 
     await expect(page).toHaveTitle(/Testing Baba/);
 
@@ -17,5 +17,6 @@ test('verify Home Page', async ({ page }) => {
     // ASSERTION
     // Verify logo visible hai
     await expect(home.logo()).toBeVisible();
+     await home.clickContactUs();
 
 });
