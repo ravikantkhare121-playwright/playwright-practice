@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","9159","has title","chromium","2026-05-07","passed","2026-05-07","","example.spec.ts","",""
+"","18188","verify Home Page","chromium","2026-05-07","passed","2026-05-07","","home\home.spec.ts","",""
+"","9984","get started link","chromium","2026-05-07","passed","2026-05-07","","example.spec.ts","",""
