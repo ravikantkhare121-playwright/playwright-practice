@@ -1,34 +1,76 @@
 import { Page } from '@playwright/test';
-import { BasePage } from './BasePage';
 
-export class HomePage extends BasePage {
+export class HomePage {
+
+    page: Page;
 
     constructor(page: Page) {
 
-        super(page);
+        this.page = page;
 
     }
 
-    // locator
+    // LOCATORS
 
-    logo = () => this.page.locator("a[class='navbar-brand'] img[class='main-logo']");
+    logo = () =>
+        this.page.locator("a[class='navbar-brand'] img[class='main-logo']");
 
-    homeMenu = () => this.page.getByText('Home');
+    homeMenu = () =>
+        this.page.getByText('Home');
 
-    contactUsMenu = () => this.page.getByRole('link', {name: 'Contact Us',exact: true    });
+    courseMenu = ()=>
+         this.page.getByRole('link', {
+        name: 'Course'
+    });
+    softwareTestingOption = () =>
+    this.page.locator(
+        '#navbarSupportedContent'
+    ).getByRole('link', {
+        name: 'Software Testing'
+    });
+    softwareTestingHeading = () =>
+    this.page.locator('h1', {
+        hasText: 'Software Testing'
+    });
 
-    // Actions
+   contactUsMenu = () =>
+    this.page.locator(
+        '#navbarSupportedContent'
+    ).getByRole('link', {
+        name: 'Contact Us'
+    });
 
+    // ACTIONS
+    async hoverOnCourseMenu() {
+
+    await this.courseMenu().hover();
+
+    await this.softwareTestingOption().waitFor({
+        state: 'visible'
+    });
+
+}
+    async clickSoftwareTesting() {
+
+    await this.softwareTestingOption().click();
+
+}    
     async openWebsite() {
 
-        await this.navigate('https://www.testingbaba.com/index.php');
+        await this.page.goto(
+            'https://www.testingbaba.com/index.php',
+            {
+                waitUntil: 'domcontentloaded',
+                timeout: 60000
+            }
+        );
 
     }
 
     async clickContactUs() {
 
-    await this.clickElement(this.contactUsMenu());
+        await this.contactUsMenu().click();
 
-}
+    }
 
 }
